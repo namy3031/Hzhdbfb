@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Alguien Especial ✨</title>
+    <style>
+        :root {
+            --primary: #6a5acd;
+            --secondary: #ffb7d5;
+            --gold: #ffd700;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        .screen {
+            display: none;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            padding: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h1 { color: var(--primary); font-size: 1.5rem; }
+
+        /* Estilo Botones */
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            margin: 10px;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:active { transform: scale(0.95); }
+
+        /* Juegos Mini */
+        #game-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        /* Sobres */
+        .grid-sobres {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .sobre {
+            background: var(--secondary);
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .sobre.open {
+            background: #fff;
+            transform: scale(0.9);
+            border: 2px solid var(--secondary);
+        }
+
+        /* Animación Flor Rapunzel */
+        #flower-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .flower {
+            font-size: 80px;
+            position: absolute;
+            bottom: -100px;
+            opacity: 0;
+            filter: drop-shadow(0 0 10px gold);
+        }
+
+        .shoot {
+            animation: shootArrow 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes shootArrow {
+            0% { bottom: -100px; left: 50%; transform: translateX(-50%) scale(0.5) rotate(0deg); opacity: 1; }
+            50% { bottom: 150px; left: 50%; transform: translateX(-50%) scale(1.2) rotate(360deg); opacity: 1; }
+            100% { bottom: 120px; left: 50%; transform: translateX(-50%) scale(1.5) rotate(360deg); opacity: 1; text-shadow: 0 0 20px #fff700, 0 0 40px #ffcc00; }
+        }
+
+        .glow-text {
+            color: var(--gold);
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="screen-games" class="screen active">
+        <h1>✨ Diviértete un poco ✨</h1>
+        <div id="game-container">
+            <p id="game-instruction">Juego 1: ¡Toca el botón 5 veces rápido!</p>
+            <button id="game-btn" onclick="nextStepGame()">¡YA!</button>
+        </div>
+        <p id="game-counter">Progreso: 0/3 juegos</p>
+    </div>
+
+    <div id="screen-envelopes" class="screen">
+        <h1>💌 Mensajes para ti 💌</h1>
+        <p>Toca cada sobre para leerlo</p>
+        <div class="grid-sobres" id="sobres-grid"></div>
+        <button id="btn-final" style="display:none; margin-top:30px;" onclick="showFlower()">¡Tengo algo más! 🌸</button>
+    </div>
+
+    <div id="screen-flower" class="screen">
+        <h1 style="margin-bottom: 50px;">Eres la luz que brilla...</h1>
+        <div id="flower-container">
+            <div id="rapunzel-flower" class="flower">☀️</div>
+        </div>
+        <div class="glow-text" id="final-msg" style="opacity: 0;">"Tú eres mi sueño hecho realidad"</div>
+    </div>
+
+    <script>
+        // Lógica de Juegos Simplificada para Celular
+        let currentGame = 1;
+        let clicks = 0;
+        
+        function nextStepGame() {
+            const btn = document.getElementById('game-btn');
+            const inst = document.getElementById('game-instruction');
+            const counter = document.getElementById('game-counter');
+
+            if(currentGame === 1) {
+                clicks++;
+                btn.innerText = `¡${clicks}!`;
+                if(clicks >= 5) {
+                    currentGame = 2;
+                    clicks = 0;
+                    inst.innerText = "Juego 2: ¿Cuánto es 5 + 5?";
+                    btn.innerText = "10";
+                }
+            } else if(currentGame === 2) {
+                currentGame = 3;
+                inst.innerText = "Juego 3: ¡Da clic al botón que se escapa!";
+                btn.style.position = "relative";
+                btn.innerText = "¡ATRÁPAME!";
+                btn.onmouseover = () => {
+                    btn.style.left = Math.random() * 50 + "px";
+                    btn.style.top = Math.random() * 20 + "px";
+                };
+            } else {
+                showEnvelopes();
+            }
+            counter.innerText = `Progreso: ${currentGame-1}/3 juegos`;
+        }
+
+        // Lógica de Sobres
+        const frases = [
+            "Eres increíble", "Sonríe hoy", "Vales oro", "Eres fuerte", 
+            "Te quiero", "Brillas mucho", "Todo mejorará", "Eres única",
+            "Paciencia", "Ánimo", "Eres paz", "Cree en ti",
+            "No te rindas", "Eres magia", "Abrazo virtual"
+        ];
+
+        function showEnvelopes() {
+            document.getElementById('screen-games').classList.remove('active');
+            document.getElementById('screen-envelopes').classList.add('active');
+            
+            const grid = document.getElementById('sobres-grid');
+            let openedCount = 0;
+
+            frases.forEach((frase, i) => {
+                const div = document.createElement('div');
+                div.className = 'sobre';
+                div.innerHTML = '✉️';
+                div.onclick = () => {
+                    if(!div.classList.contains('open')) {
+                        div.classList.add('open');
+                        div.innerHTML = `<span style="font-size:0.7rem; font-weight:bold;">${frase}</span>`;
+                        openedCount++;
+                        if(openedCount >= 15) document.getElementById('btn-final').style.display = 'inline-block';
+                    }
+                };
+                grid.appendChild(div);
+            });
+        }
+
+        // Lógica de la Flor (Rapunzel Style)
+        function showFlower() {
+            document.getElementById('screen-envelopes').classList.remove('active');
+            document.getElementById('screen-flower').classList.add('active');
+            
+            setTimeout(() => {
+                const flower = document.getElementById('rapunzel-flower');
+                flower.classList.add('shoot');
+                
+                setTimeout(() => {
+                    document.getElementById('final-msg').style.transition = "opacity 2s";
+                    document.getElementById('final-msg').style.opacity = "1";
+                    confetti();
+                }, 1500);
+            }, 500);
+        }
+
+        // Pequeño efecto extra de brillo
+        function confetti() {
+            for(let i=0; i<20; i++) {
+                const star = document.createElement('div');
+                star.innerHTML = '✨';
+                star.style.position = 'fixed';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animation = 'fadeIn 2s infinite';
+                document.body.appendChild(star);
+            }
+        }
+    </script>
+</body>
+</html>
